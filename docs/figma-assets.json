@@ -1,0 +1,110 @@
+[
+  {
+    "name": "login-imgSmartdoor4",
+    "url": "https://www.figma.com/api/mcp/asset/7d6baf5b-3aa5-43a5-871e-1af87ddb1683.png"
+  },
+  {
+    "name": "login-imgSmartDoorPintuSinyal",
+    "url": "https://www.figma.com/api/mcp/asset/b07180ce-f28f-476d-9e83-93ca5f5708bc.svg"
+  },
+  {
+    "name": "login-imgAmbientCircle",
+    "url": "https://www.figma.com/api/mcp/asset/d1994846-b985-4a76-9a02-2e4dd3e22fa5.svg"
+  },
+  {
+    "name": "login-imgShieldCheck",
+    "url": "https://www.figma.com/api/mcp/asset/905add03-90b4-46cf-b1a6-a6df85d7859b.svg"
+  },
+  {
+    "name": "login-imgEye",
+    "url": "https://www.figma.com/api/mcp/asset/502565b9-a6ca-4e41-ac2c-144373ebd7b0.svg"
+  },
+  {
+    "name": "cards-imgLayoutDashboard",
+    "url": "https://www.figma.com/api/mcp/asset/b6c41445-1a6f-4f08-a26b-2d843ca58c62.svg"
+  },
+  {
+    "name": "cards-imgContactRound",
+    "url": "https://www.figma.com/api/mcp/asset/2b3386d3-44cf-4576-8dbf-984f930ac947.svg"
+  },
+  {
+    "name": "cards-imgHistory",
+    "url": "https://www.figma.com/api/mcp/asset/43da4778-a62b-4ea3-8aba-ac49a3d1fcd5.svg"
+  },
+  {
+    "name": "cards-imgUserPlus",
+    "url": "https://www.figma.com/api/mcp/asset/632757fa-fc97-4de9-b0eb-70ef381858fc.svg"
+  },
+  {
+    "name": "cards-imgLogOut",
+    "url": "https://www.figma.com/api/mcp/asset/b5af968b-3792-4686-b991-6af8481caf67.svg"
+  },
+  {
+    "name": "cards-imgSearch",
+    "url": "https://www.figma.com/api/mcp/asset/736a0c2e-c5a6-4fea-a0fd-e150dad3cc3d.svg"
+  },
+  {
+    "name": "cards-imgPencil",
+    "url": "https://www.figma.com/api/mcp/asset/c2a2d616-5639-4a94-8f78-b235872ad53a.svg"
+  },
+  {
+    "name": "cards-imgBan",
+    "url": "https://www.figma.com/api/mcp/asset/7aeba2e8-f3f3-4b73-b673-534292590080.svg"
+  },
+  {
+    "name": "cards-imgRotateCcw",
+    "url": "https://www.figma.com/api/mcp/asset/9dc08ae4-6eb5-4bb4-82b2-c3581e29e7f3.svg"
+  },
+  {
+    "name": "history-imgScanLine",
+    "url": "https://www.figma.com/api/mcp/asset/4f8ef255-26ae-4735-b9d8-5cf5b46ef01e.svg"
+  },
+  {
+    "name": "history-imgCircleCheck",
+    "url": "https://www.figma.com/api/mcp/asset/b496d80c-dee1-4bd6-b85d-f98fa3e2e66b.svg"
+  },
+  {
+    "name": "history-imgShieldX",
+    "url": "https://www.figma.com/api/mcp/asset/3f1ec114-34b5-4d7c-8d20-b7aae755b140.svg"
+  },
+  {
+    "name": "settings-imgSlidersHorizontal",
+    "url": "https://www.figma.com/api/mcp/asset/6e791c1f-33b4-4564-95c0-42b3d822b125.svg"
+  },
+  {
+    "name": "settings-imgSave",
+    "url": "https://www.figma.com/api/mcp/asset/ce1c796d-1f8d-4385-bb8a-e347e4c07136.svg"
+  },
+  {
+    "name": "settings-imgWifi",
+    "url": "https://www.figma.com/api/mcp/asset/03e7ee32-dc46-4445-a241-bbff700a1ea4.svg"
+  },
+  {
+    "name": "settings-imgDoorClosed",
+    "url": "https://www.figma.com/api/mcp/asset/bff72a46-1eaa-4574-b193-52f9bb44b41d.svg"
+  },
+  {
+    "name": "settings-imgLockKeyhole",
+    "url": "https://www.figma.com/api/mcp/asset/92561291-0b3f-418c-8801-673bc3197c53.svg"
+  },
+  {
+    "name": "user-imgNfc",
+    "url": "https://www.figma.com/api/mcp/asset/e598eb98-1b62-4ae9-9b9e-d4e2e3deada2.svg"
+  },
+  {
+    "name": "user-imgAmbientCircle",
+    "url": "https://www.figma.com/api/mcp/asset/5f2021eb-7ef8-4262-aef7-157b7b8d9396.svg"
+  },
+  {
+    "name": "user-imgLockKeyhole",
+    "url": "https://www.figma.com/api/mcp/asset/b16ccf83-baaf-431f-8f1a-f71c334a4c76.svg"
+  },
+  {
+    "name": "user-imgNfc1",
+    "url": "https://www.figma.com/api/mcp/asset/c0ed2d74-8d48-4d30-91d1-fd54ff053c46.svg"
+  },
+  {
+    "name": "user-imgShieldCheck",
+    "url": "https://www.figma.com/api/mcp/asset/499fd610-3282-4039-925c-166312e8b897.svg"
+  }
+]

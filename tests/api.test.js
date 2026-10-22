@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { createApp } from '../server.js';
+
+test('API authenticates, persists cards/logs, blocks scans and isolates user data',async t=>{
+  const app=createApp({DB_PATH:':memory:',ADMIN_USERNAME:'admin',ADMIN_PASSWORD:'test-password',MQTT_ENABLED:'false'});
+  app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
+  t.after(()=>new Promise(resolve=>app.server.close(resolve)));
+  const base=`http://127.0.0.1:${app.server.address().port}`;
+  let cookie='';
+  async function req(path,data,method='POST',headers={}){
+    const response=await fetch(base+path,{method:data===undefined?'GET':method,headers:{...(data===undefined?{}:{'Content-Type':'application/json'}),Cookie:cookie,...headers},body:data===undefined?undefined:JSON.stringify(data)});
+    return {status:response.status,body:await response.json(),cookie:response.headers.get('set-cookie')};
+  }
+  assert.equal((await req('/api/data')).status,401);
+  assert.equal((await req('/api/login',{username:'admin',password:'wrong'})).status,401);
+  const auth=await req('/api/login',{username:'admin',password:'test-password'});
+  assert.equal(auth.status,200);assert.match(auth.cookie,/HttpOnly/);cookie=auth.cookie.split(';')[0];
+  assert.equal((await req('/api/users',{username:'rico',password:'user-password',name:'Rico'})).status,201);
+  const account=(await req('/api/users')).body.find(u=>u.username==='rico');
+  assert.equal((await req('/api/cards',{uid:'INVALID',name:'Rico'})).status,400);
+  assert.equal((await req('/api/cards',{uid:'AABBCCDD',name:'Rico',user_id:account.id})).status,201);
+  assert.equal((await req('/api/cards',{uid:'AABBCCDD',name:'Duplicate'})).status,409);
+  assert.equal((await req('/api/cards',{uid:'11223344',name:'Other'})).status,201);
+  assert.equal((await req('/api/enroll',{name:'Rico'})).status,409);
+  assert.equal((await req('/api/scan',{uid:'AABBCCDD'})).body.allowed,true);
+  assert.equal((await req('/api/cards/AABBCCDD',{active:false},'PATCH')).status,200);
+  assert.equal((await req('/api/scan',{uid:'AABBCCDD'})).body.allowed,false);
+  assert.equal((await req('/api/scan',{uid:'11223344'})).body.allowed,true);
+  assert.equal((await req('/api/history?result=0')).body.total,1);
+  assert.equal((await req('/api/history?from=invalid')).status,400);
+  assert.equal((await req('/api/history')).body.total,3);
+  assert.equal((await req('/api/cards/AABBCCDD',{active:true},'PATCH',{Origin:'https://evil.invalid'})).status,403);
+  const settings=await req('/api/settings');assert.ok(!('password' in settings.body));
+  assert.equal((await req('/api/settings',{host:'localhost',port:0})).status,400);
+  await req('/api/logout',{});
+  assert.equal((await req('/api/data')).status,401);
+  const user=await req('/api/login',{username:'rico',password:'user-password'});cookie=user.cookie.split(';')[0];
+  const data=(await req('/api/data')).body;
+  assert.equal(data.cards.length,1);assert.equal(data.cards[0].uid,'AABBCCDD');
+  assert.equal(data.history.length,2);assert.equal((await req('/api/history')).body.total,2);
+  assert.equal((await req('/api/cards',{uid:'FF112233',name:'Forbidden'})).status,403);
+  assert.equal((await req('/api/users')).status,403);
+  assert.equal((await req('/api/settings')).status,403);
+  assert.equal((await req('/api/data')).body.hardware.online,false);
+  assert.deepEqual((await req('/api/data')).body.hardware.device,{});
+  const adminAgain=await req('/api/login',{username:'admin',password:'test-password'});cookie=adminAgain.cookie.split(';')[0];
+  const bob=await req('/api/users',{username:'bob',password:'bob-password',name:'Bob'});
+  await req('/api/cards/AABBCCDD',{user_id:bob.body.id},'PATCH');
+  const bobAuth=await req('/api/login',{username:'bob',password:'bob-password'});cookie=bobAuth.cookie.split(';')[0];
+  assert.equal((await req('/api/data')).body.cards.length,1);
+  assert.equal((await req('/api/history')).body.total,0,'new owner cannot read previous owner logs');
+  const ricoAgain=await req('/api/login',{username:'rico',password:'user-password'});cookie=ricoAgain.cookie.split(';')[0];
+  assert.equal((await req('/api/history')).body.total,2,'original owner retains previous logs');
+});

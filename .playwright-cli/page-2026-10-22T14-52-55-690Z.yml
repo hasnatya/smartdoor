@@ -1,0 +1,30 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e6]:
+      - strong [ref=e7]: SmartDoor
+      - generic [ref=e8]: AKSES CERDAS, RASA AMAN.
+    - generic [ref=e9]: • SMART DOOR SYSTEM
+    - heading "Satu kartu. Akses yang lebih aman." [level=1] [ref=e10]: Satu kartu.Akses yang lebih aman.
+    - paragraph [ref=e11]: Autentikasi dengan RFID, pantau status pintu, dan tinjau riwayat akses dalam satu ruang.
+    - img "Kunci pintu dengan akses RFID" [ref=e13]
+    - generic [ref=e15]:
+      - generic [ref=e16]: • RFID
+      - generic [ref=e17]: • Limit switch
+      - generic [ref=e18]: • WiFi + MQTT
+  - generic [ref=e20]:
+    - heading "Selamat datang" [level=2] [ref=e21]
+    - paragraph [ref=e22]: Masuk untuk mengakses ruang SmartDoor Anda.
+    - generic [ref=e23]:
+      - text: Username
+      - textbox "Username" [ref=e24]
+    - generic [ref=e25]:
+      - text: Kata sandi
+      - generic [ref=e26]:
+        - textbox "Kata sandi Tampilkan kata sandi" [ref=e27]
+        - button "Tampilkan kata sandi" [ref=e28] [cursor=pointer]
+    - generic [ref=e29]: Gunakan ikon mata untuk menampilkan kata sandi.
+    - generic [ref=e30]:
+      - checkbox "Ingat akun saya di perangkat ini" [ref=e31]
+      - text: Ingat akun saya di perangkat ini
+    - alert [ref=e32]
+    - button "MASUK →" [ref=e33] [cursor=pointer]
