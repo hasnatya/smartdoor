@@ -1,0 +1,84 @@
+<template id="header">
+  <header>
+    <div class="mobile-brand">
+      <div class="brand">
+        <img src="/assets/login-imgSmartDoorPintuSinyal.svg" alt="">
+        <div>
+          <strong>SmartDoor</strong>
+          <small>Akses cerdas, rasa aman.</small>
+        </div>
+      </div>
+    </div>
+    <strong id="greeting"></strong>
+    <time id="today"></time>
+  </header>
+</template>
+<template id="sidebar">
+  <aside>
+    <div class="brand">
+      <img src="/assets/login-imgSmartDoorPintuSinyal.svg" alt="">
+      <div>
+        <strong>SmartDoor</strong>
+        <small>Akses cerdas, rasa aman.</small>
+      </div>
+    </div>
+    <small class="menu-label">Menu utama</small>
+    <nav aria-label="Menu utama">
+      <a href="/#dashboard">
+        <img src="/assets/cards-imgLayoutDashboard.svg" alt="">
+        <span>Dashboard</span>
+      </a>
+      <a href="/html/manajemen-rfid.html">
+        <img src="/assets/cards-imgContactRound.svg" alt="">
+        <span>Manajemen RFID</span>
+      </a>
+      <a href="/html/riwayat-akses.html">
+        <img src="/assets/cards-imgHistory.svg" alt="">
+        <span>Riwayat Akses</span>
+      </a>
+      <a href="/#enroll">
+        <img src="/assets/cards-imgUserPlus.svg" alt="">
+        <span>Tambah Pengguna</span>
+      </a>
+    </nav>
+    <div class="account">
+      <div class="identity">
+        <b id="initials"></b>
+        <div>
+          <strong id="account-name"></strong>
+          <small>● Admin</small>
+        </div>
+      </div>
+      <button class="logout" type="button">
+        <img src="/assets/cards-imgLogOut.svg" alt="">
+        <span>Keluar akun</span>
+      </button>
+    </div>
+  </aside>
+</template>
+<template id="footer">
+  <footer>
+    <nav aria-label="Navigasi seluler">
+      <a href="/#dashboard">
+        <img src="/assets/cards-imgLayoutDashboard.svg" alt="">
+        <span>Dashboard</span>
+      </a>
+      <a href="/html/manajemen-rfid.html">
+        <img src="/assets/cards-imgContactRound.svg" alt="">
+        <span>RFID</span>
+      </a>
+      <a href="/html/riwayat-akses.html">
+        <img src="/assets/cards-imgHistory.svg" alt="">
+        <span>Riwayat</span>
+      </a>
+      <a href="/#enroll">
+        <img src="/assets/cards-imgUserPlus.svg" alt="">
+        <span>Pengguna</span>
+      </a>
+      <button class="logout" type="button">
+        <img src="/assets/cards-imgLogOut.svg" alt="">
+        <span>Keluar</span>
+      </button>
+    </nav>
+  </footer>
+</template>

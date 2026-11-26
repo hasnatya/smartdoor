@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manajemen RFID · SmartDoor</title>
+    <link rel="stylesheet" href="/components/layout.css">
+    <link rel="stylesheet" href="/css/manajemen-rfid.css">
+    <script type="module" src="/js/manajemen-rfid.js"></script>
+  </head>
+  <body>
+    <div data-layout="sidebar"></div>
+    <div class="workspace">
+      <div data-layout="header"></div>
+      <main>
+        <h1>Manajemen RFID</h1>
+        <p class="subtitle">Kelola kartu yang diizinkan mengakses pintu utama.</p>
+        <p id="notice" role="alert" hidden></p>
+        <section class="metrics" aria-label="Ringkasan">
+          <article>
+            <span>Kartu terdaftar</span>
+            <strong id="count-0">—</strong>
+          </article>
+          <article>
+            <span>Kartu aktif</span>
+            <strong id="count-1">—</strong>
+          </article>
+          <article>
+            <span>Kartu diblokir</span>
+            <strong id="count-2">—</strong>
+          </article>
+        </section>
+        <section class="panel">
+          <h2>Daftar kartu</h2>
+          <small class="hint">Kartu personal · Registrasi dan perubahan hanya oleh Admin.</small>
+          <div class="toolbar">
+            <input type="search" id="query" aria-label="Cari pemilik atau UID RFID" placeholder="Cari pemilik atau UID RFID">
+            <select id="status" aria-label="Status kartu">
+              <option value="">Semua status</option>
+              <option value="1">Aktif</option>
+              <option value="0">Diblokir</option>
+            </select>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Pemilik</th>
+                <th scope="col">UID RFID</th>
+                <th scope="col">Status</th>
+                <th scope="col">Terdaftar</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <template id="row">
+            <tr>
+              <td>
+                <strong data-field="name"></strong>
+                <small class="desktop">Kartu personal</small>
+                <small data-field="detail" class="mobile"></small>
+              </td>
+              <td class="desktop">
+                <span data-field="uid"></span>
+              </td>
+              <td>
+                <span data-field="status" class="badge"></span>
+              </td>
+              <td class="desktop">
+                <span data-field="date"></span>
+              </td>
+              <td>
+                <div class="actions">
+                  <button data-action="edit" aria-label="Edit kartu" title="Edit kartu">
+                    <img src="/assets/cards-imgPencil.svg" alt="">
+                  </button>
+                  <button data-action="toggle">
+                    <img data-field="icon" alt="">
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </template>
+          <p id="empty" hidden></p>
+          <div class="pager">
+            <small id="range" role="status"></small>
+            <div class="pages">
+              <button id="prev" aria-label="Halaman sebelumnya">←</button>
+              <span id="numbers"></span>
+              <button id="next" aria-label="Halaman berikutnya">→</button>
+            </div>
+          </div>
+          <template id="page-button">
+            <button type="button"></button>
+          </template>
+        </section>
+        <dialog id="editor" aria-labelledby="edit-title">
+          <form id="edit-form">
+            <h2 id="edit-title">Edit kartu</h2>
+            <small id="card-uid"></small>
+            <label>Nama pemilik
+              <input name="name" required maxlength="40">
+            </label>
+            <label>
+              Akun terhubung
+              <select name="owner">
+                <option value="">Tanpa akun</option>
+              </select>
+            </label>
+            <p role="alert" class="error"></p>
+            <div class="dialog-actions">
+              <button type="button" class="cancel">Batal</button>
+              <button class="primary">Simpan</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog id="confirm" aria-labelledby="confirm-title">
+          <form id="toggle-form">
+            <h2 id="confirm-title">Ubah status kartu</h2>
+            <p id="question"></p>
+            <p role="alert" class="error"></p>
+            <div class="dialog-actions">
+              <button class="cancel" type="button">Batal</button>
+              <button class="primary">Konfirmasi</button>
+            </div>
+          </form>
+        </dialog>
+      </main>
+    </div>
+    <div data-layout="footer"></div>
+  </body>
+</html>

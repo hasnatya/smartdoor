@@ -1,0 +1,96 @@
+.metrics article {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.metrics strong {
+  order: -1;
+}
+
+.toolbar,
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.toolbar {
+  gap: 10px;
+  margin: 16px 0;
+}
+
+#query {
+  flex: 1;
+  min-width: 0;
+  background: var(--pale) url("/assets/cards-imgSearch.svg") no-repeat 10px center / 16px;
+  padding-left: 34px;
+}
+
+.actions button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  padding: 6px;
+}
+
+.actions img {
+  width: 17px;
+  height: 17px;
+}
+
+th:last-child {
+  width: 82px;
+}
+
+@media (max-width:700px) {
+  .panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel h2 {
+    order: -2;
+  }
+
+  .toolbar {
+    order: -1;
+    gap: 4px;
+    margin: 8px 0 5px;
+  }
+
+  .toolbar input,
+  .toolbar select {
+    font-size: 11px;
+  }
+
+  .toolbar select {
+    padding-inline: 2px;
+    border: 0;
+  }
+
+  .hint {
+    font-size: 10px;
+    margin: 2px 0 6px;
+  }
+
+  .metrics article {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .metrics strong {
+    order: 0;
+  }
+
+  tr {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .actions button {
+    min-width: 28px;
+    min-height: 32px;
+  }
+}

@@ -1,0 +1,197 @@
+.metrics article {
+  display: grid;
+  gap: 10px;
+}
+
+.metrics img {
+  position: absolute;
+  width: 18px;
+  right: 16px;
+  top: 16px;
+}
+
+.history-panel {
+  display: grid;
+  grid-template-areas: "heading" "filters" "logs";
+  gap: 16px;
+}
+
+#filter {
+  grid-area: filters;
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) minmax(110px, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+#filter h2 {
+  display: none;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+legend,
+#filter label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+legend {
+  margin-bottom: 5px;
+}
+
+#filter label {
+  display: grid;
+  gap: 5px;
+}
+
+.dates {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding-inline: 4px;
+}
+
+.dates input {
+  min-width: 0;
+  width: 50%;
+  border: 0;
+  font-size: 12px;
+  padding-inline: 3px;
+}
+
+.log-head,
+.tabbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.log-head {
+  grid-area: heading;
+}
+
+#updated {
+  color: var(--blue);
+  font-size: 11px;
+}
+
+.log {
+  grid-area: logs;
+  min-width: 0;
+}
+
+.tabbar {
+  margin-bottom: 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tabs button {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reason {
+  color: #a34159;
+}
+
+@media (min-width:701px) and (max-width:950px) {
+  #filter {
+    grid-template-columns: minmax(210px, 1fr) minmax(100px, 1fr) auto;
+    gap: 5px;
+  }
+
+  .history-panel {
+    padding: 14px;
+  }
+}
+
+@media (max-width:700px) {
+
+  .metrics img,
+  .metrics small {
+    display: none;
+  }
+
+  .metrics article {
+    gap: 2px;
+  }
+
+  .history-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #filter,
+  .log-head,
+  .log {
+    background: white;
+    padding: 14px;
+  }
+
+  #filter {
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  #filter h2,
+  #filter fieldset {
+    display: block;
+    grid-column: 1/-1;
+  }
+
+  .log-head {
+    border-radius: 16px 16px 0 0;
+    padding-bottom: 5px;
+  }
+
+  .log {
+    border-radius: 0 0 16px 16px;
+    box-shadow: var(--shadow);
+    padding-top: 0;
+  }
+
+  .tabs {
+    width: 100%;
+  }
+
+  .tabs button {
+    flex: 1;
+    font-size: 10px;
+    padding: 7px 2px;
+  }
+
+  .tabbar {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .tabbar small,
+  #updated {
+    font-size: 9px;
+  }
+
+  tr {
+    grid-template-columns: minmax(56px, .45fr) minmax(0, 1.3fr) auto;
+  }
+}

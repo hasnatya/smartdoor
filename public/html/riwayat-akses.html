@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Riwayat Akses · SmartDoor</title>
+    <link rel="stylesheet" href="/components/layout.css">
+    <link rel="stylesheet" href="/css/riwayat-akses.css">
+    <script type="module" src="/js/riwayat-akses.js"></script>
+  </head>
+  <body>
+    <div data-layout="sidebar"></div>
+    <div class="workspace">
+      <div data-layout="header"></div>
+      <main>
+        <h1>Riwayat Akses</h1>
+        <p class="subtitle">Telusuri seluruh peristiwa autentikasi dan perubahan status pintu.</p>
+        <p id="notice" role="alert" hidden></p>
+        <section class="metrics" aria-label="Ringkasan">
+          <article>
+            <span>Total percobaan</span>
+            <strong id="count-0">—</strong>
+            <img src="/assets/history-imgScanLine.svg" alt="">
+            <small>Dalam rentang tanggal</small>
+          </article>
+          <article>
+            <span>Diterima</span>
+            <strong id="count-1">—</strong>
+            <img src="/assets/history-imgCircleCheck.svg" alt="">
+            <small>Akses diizinkan</small>
+          </article>
+          <article>
+            <span>Ditolak</span>
+            <strong id="count-2">—</strong>
+            <img src="/assets/history-imgShieldX.svg" alt="">
+            <small>Akses ditolak</small>
+          </article>
+        </section>
+        <section class="history-panel">
+          <form id="filter">
+            <h2>Filter riwayat</h2>
+            <fieldset>
+              <legend>Rentang tanggal</legend>
+              <div class="dates">
+                <input type="date" name="from" aria-label="Dari tanggal">
+                <span>–</span>
+                <input type="date" name="to" aria-label="Sampai tanggal">
+              </div>
+            </fieldset>
+            <label>
+              Hasil akses
+              <select name="result">
+                <option value="">Semua hasil</option>
+                <option value="1">Diterima</option>
+                <option value="0">Ditolak</option>
+              </select>
+            </label>
+            <button class="primary">Terapkan</button>
+          </form>
+          <div class="log-head">
+            <div>
+              <h2>Log akses global</h2>
+              <small>Waktu Indonesia Barat (WIB)</small>
+            </div>
+            <small id="updated"></small>
+          </div>
+          <div class="log">
+            <div class="tabbar">
+              <div class="tabs" role="group" aria-label="Filter hasil">
+                <button data-result="">
+                  Semua
+                  <span>(—)</span>
+                </button>
+                <button data-result="1">
+                  Diterima
+                  <span>(—)</span>
+                </button>
+                <button data-result="0">
+                  Ditolak
+                  <span>(—)</span>
+                </button>
+              </div>
+              <small>Terbaru ↓</small>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Waktu</th>
+                  <th scope="col">Pengguna</th>
+                  <th scope="col">UID RFID</th>
+                  <th scope="col">Hasil</th>
+                  <th scope="col">Peristiwa pintu</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <template id="row">
+              <tr>
+                <td>
+                  <strong data-field="time"></strong>
+                  <small data-field="date"></small>
+                </td>
+                <td>
+                  <strong data-field="name"></strong>
+                  <small data-field="detail" class="mobile"></small>
+                  <small data-field="reason" class="reason"></small>
+                </td>
+                <td class="desktop">
+                  <span data-field="uid"></span>
+                </td>
+                <td>
+                  <span data-field="status" class="badge"></span>
+                </td>
+                <td class="desktop">
+                  <span data-field="event"></span>
+                </td>
+              </tr>
+            </template>
+            <p id="empty" hidden></p>
+            <div class="pager">
+              <small id="range" role="status"></small>
+              <div class="pages">
+                <button id="prev" aria-label="Halaman sebelumnya">←</button>
+                <span id="numbers"></span>
+                <button id="next" aria-label="Halaman berikutnya">→</button>
+              </div>
+            </div>
+            <template id="page-button">
+              <button type="button"></button>
+            </template>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div data-layout="footer"></div>
+  </body>
+</html>
