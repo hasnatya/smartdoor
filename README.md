@@ -1,6 +1,6 @@
 # SmartDoor — Node.js
 
-A web-based SmartDoor system developed by Hasna Tya Muthya (24051204180). The application provides RFID-based access management with separate admin and user dashboards, card registration, access history, user management, and device configuration. The backend uses Node.js 24+, SQLite, and MQTT to communicate with an ESP32-based door access prototype.
+A web-based SmartDoor system developed by Rico Firmansyah (24051204173) and Hasna Tya Muthya (24051204180). The application provides RFID-based access management with separate admin and user dashboards, card registration, access history, user management, and device configuration. The backend uses Node.js 24+, SQLite, and MQTT to communicate with an ESP32-based door access prototype.
 
 ## 1. Situation
 
@@ -205,9 +205,3 @@ tests/                 Node.js tests using a temporary database
 
 - [Product Requirements Document](https://github.com/hasnatya/smartdoor/blob/main/docs/PRD.md)
 - Previous wiring documentation and project notes are available in `../README.md` and `../RESUME_LENGKAP_SMART_DOOR_RFID.md`. The Python web backend described there is retained as an archive.
-
-**Project:** SmartDoor — Node.js
-
-**Developer:** Hasna Tya Muthya
-
-**Student ID:** 24051204180
